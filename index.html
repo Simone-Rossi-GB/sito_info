@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="it" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio - Simo</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@4.6.0/dist/full.min.css" rel="stylesheet" type="text/css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="min-h-screen bg-base-200">
+    <!-- Navbar -->
+    <div class="navbar bg-base-100 shadow-lg fixed top-0 z-50">
+        <div class="navbar-start">
+            <div class="dropdown">
+                <div tabindex="0" role="button" class="btn btn-ghost lg:hidden">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h8m-8 6h16" />
+                    </svg>
+                </div>
+                <ul tabindex="0" class="menu menu-sm dropdown-content mt-3 z-[1] p-2 shadow bg-base-100 rounded-box w-52">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">Chi Sono</a></li>
+                    <li><a href="#projects">Progetti</a></li>
+                    <li><a href="#skills">Skills</a></li>
+                    <li><a href="#contact">Contatti</a></li>
+                </ul>
+            </div>
+            <a class="btn btn-ghost text-xl" href="#home">🚀 Simo</a>
+        </div>
+        <div class="navbar-center hidden lg:flex">
+            <ul class="menu menu-horizontal px-1">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">Chi Sono</a></li>
+                <li><a href="#projects">Progetti</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#contact">Contatti</a></li>
+            </ul>
+        </div>
+        <div class="navbar-end gap-2">
+            <button id="themeToggle" class="btn btn-ghost btn-circle">
+                <i class="fas fa-moon"></i>
+            </button>
+            <button id="secretSound" class="btn btn-ghost btn-circle easter-egg" title="Musica">
+                <i class="fas fa-music"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero min-h-screen pt-16 px-4">
+        <div class="hero-content text-center w-full">
+            <div class="max-w-2xl w-full">
+                <h1 class="text-3xl sm:text-4xl md:text-5xl font-bold animated-gradient mb-4">Ciao! Sono Simo</h1>
+                <p class="py-4 sm:py-6 text-base sm:text-lg md:text-xl">Developer, Creativo &amp; Risolutore di Problemi</p>
+                <div class="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center items-stretch sm:items-center max-w-md mx-auto">
+                    <a href="#projects" class="btn btn-primary">Vedi i Progetti</a>
+                    <button id="locationBtn" class="btn btn-secondary easter-egg">
+                        <i class="fas fa-location-dot"></i> Dove Sei?
+                    </button>
+                </div>
+                <div class="mt-4 sm:mt-6">
+                    <button id="konamiEgg" class="btn btn-ghost btn-sm opacity-50 hover:opacity-100 text-xs sm:text-sm">
+                        Prova il Konami Code
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-12 sm:py-20 px-4">
+        <div class="container mx-auto max-w-4xl">
+            <h2 class="text-3xl sm:text-4xl font-bold text-center mb-8 sm:mb-12">Chi Sono</h2>
+            <div class="card bg-base-100 shadow-xl">
+                <div class="card-body">
+                    <p class="text-lg leading-relaxed">
+                        Sono un developer appassionato di tecnologia, sempre alla ricerca di nuove sfide e progetti interessanti.
+                        Mi piace sperimentare con nuove tecnologie e creare soluzioni innovative.
+                    </p>
+                    <div class="divider"></div>
+                    <div class="stats stats-vertical lg:stats-horizontal shadow overflow-hidden">
+                        <div class="stat place-items-center">
+                            <div class="stat-title">Progetti</div>
+                            <div class="stat-value" id="projectCount">0</div>
+                            <div class="stat-desc">E counting...</div>
+                        </div>
+                        <div class="stat place-items-center">
+                            <div class="stat-title">Caffe</div>
+                            <div class="stat-value">&#8734;</div>
+                            <div class="stat-desc">Al giorno</div>
+                        </div>
+                        <div class="stat clickable-stat easter-egg place-items-center" id="clickStat">
+                            <div class="stat-title">Click</div>
+                            <div class="stat-value" id="clickCount">0</div>
+                            <div class="stat-desc">Clicca qui!</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-12 sm:py-20 px-4 bg-base-300">
+        <div class="container mx-auto max-w-6xl">
+            <h2 class="text-3xl sm:text-4xl font-bold text-center mb-8 sm:mb-12">I Miei Progetti</h2>
+            <div id="projectsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- I progetti saranno aggiunti dinamicamente -->
+            </div>
+            <div class="text-center mt-12">
+                <button id="addProjectBtn" class="btn btn-accent btn-lg">
+                    <i class="fas fa-plus"></i> Aggiungi Nuovo Progetto
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-12 sm:py-20 px-4">
+        <div class="container mx-auto max-w-4xl">
+            <h2 class="text-3xl sm:text-4xl font-bold text-center mb-8 sm:mb-12">Skills</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="card bg-base-100 shadow-xl">
+                    <div class="card-body">
+                        <h3 class="card-title">Frontend</h3>
+                        <div class="space-y-2">
+                            <div class="skill-bar" data-skill="90">
+                                <div class="flex justify-between mb-1">
+                                    <span>HTML/CSS</span>
+                                    <span>90%</span>
+                                </div>
+                                <progress class="progress progress-primary w-full" value="90" max="100"></progress>
+                            </div>
+                            <div class="skill-bar" data-skill="85">
+                                <div class="flex justify-between mb-1">
+                                    <span>JavaScript</span>
+                                    <span>85%</span>
+                                </div>
+                                <progress class="progress progress-primary w-full" value="85" max="100"></progress>
+                            </div>
+                            <div class="skill-bar" data-skill="80">
+                                <div class="flex justify-between mb-1">
+                                    <span>React</span>
+                                    <span>80%</span>
+                                </div>
+                                <progress class="progress progress-primary w-full" value="80" max="100"></progress>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card bg-base-100 shadow-xl">
+                    <div class="card-body">
+                        <h3 class="card-title">Backend &amp; Tools</h3>
+                        <div class="space-y-2">
+                            <div class="skill-bar" data-skill="75">
+                                <div class="flex justify-between mb-1">
+                                    <span>Node.js</span>
+                                    <span>75%</span>
+                                </div>
+                                <progress class="progress progress-secondary w-full" value="75" max="100"></progress>
+                            </div>
+                            <div class="skill-bar" data-skill="80">
+                                <div class="flex justify-between mb-1">
+                                    <span>Git</span>
+                                    <span>80%</span>
+                                </div>
+                                <progress class="progress progress-secondary w-full" value="80" max="100"></progress>
+                            </div>
+                            <div class="skill-bar" data-skill="70">
+                                <div class="flex justify-between mb-1">
+                                    <span>Database</span>
+                                    <span>70%</span>
+                                </div>
+                                <progress class="progress progress-secondary w-full" value="70" max="100"></progress>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-12 sm:py-20 px-4 bg-base-300">
+        <div class="container mx-auto max-w-2xl">
+            <h2 class="text-3xl sm:text-4xl font-bold text-center mb-8 sm:mb-12">Contattami</h2>
+            <div class="card bg-base-100 shadow-xl">
+                <div class="card-body">
+                    <form id="contactForm" class="space-y-4">
+                        <div class="form-control">
+                            <label class="label">
+                                <span class="label-text">Nome</span>
+                            </label>
+                            <input type="text" name="name" placeholder="Il tuo nome" class="input input-bordered" required />
+                        </div>
+                        <div class="form-control">
+                            <label class="label">
+                                <span class="label-text">Email</span>
+                            </label>
+                            <input type="email" name="email" placeholder="tua@email.com" class="input input-bordered" required />
+                        </div>
+                        <div class="form-control">
+                            <label class="label">
+                                <span class="label-text">Messaggio</span>
+                            </label>
+                            <textarea name="message" class="textarea textarea-bordered h-24" placeholder="Il tuo messaggio..." required></textarea>
+                        </div>
+                        <div class="form-control mt-6">
+                            <button type="submit" class="btn btn-primary">Invia Messaggio</button>
+                        </div>
+                    </form>
+                    <div class="divider">OPPURE</div>
+                    <div class="flex gap-4 justify-center flex-wrap">
+                        <a href="#" class="btn btn-circle btn-outline">
+                            <i class="fab fa-github text-xl"></i>
+                        </a>
+                        <a href="#" class="btn btn-circle btn-outline">
+                            <i class="fab fa-linkedin text-xl"></i>
+                        </a>
+                        <a href="#" class="btn btn-circle btn-outline">
+                            <i class="fab fa-twitter text-xl"></i>
+                        </a>
+                        <button id="secretEmoji" class="btn btn-circle btn-outline easter-egg">
+                            <span class="text-xl">🎮</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer footer-center p-10 bg-base-200 text-base-content">
+        <div>
+            <p class="font-bold">
+                Simo's Portfolio
+                <button id="yearClick" class="easter-egg hover:text-primary cursor-pointer">
+                    &copy; 2024
+                </button>
+            </p>
+            <p>Fatto con ❤️ e molto ☕</p>
+            <p class="text-xs opacity-50">Easter eggs nascosti: <span id="eggCounter">?</span></p>
+        </div>
+    </footer>
+
+    <!-- Modal for adding projects -->
+    <dialog id="addProjectModal" class="modal">
+        <div class="modal-box max-w-lg">
+            <h3 class="font-bold text-lg mb-4">Aggiungi Nuovo Progetto</h3>
+
+            <!-- Auth Section -->
+            <div id="authSection">
+                <div class="alert alert-info mb-4">
+                    <i class="fas fa-lock"></i>
+                    <span>Inserisci le credenziali per aggiungere un progetto</span>
+                </div>
+                <form id="authForm" class="space-y-4">
+                    <div class="form-control">
+                        <label class="label">
+                            <span class="label-text">Username</span>
+                        </label>
+                        <input type="text" id="authUsername" placeholder="Username" class="input input-bordered" required />
+                    </div>
+                    <div class="form-control">
+                        <label class="label">
+                            <span class="label-text">Password</span>
+                        </label>
+                        <input type="password" id="authPassword" placeholder="Password" class="input input-bordered" required />
+                    </div>
+                    <div class="modal-action">
+                        <button type="button" class="btn" onclick="document.getElementById('addProjectModal').close()">Annulla</button>
+                        <button type="submit" class="btn btn-primary">Accedi</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Project Form Section (hidden by default) -->
+            <div id="projectFormSection" class="hidden">
+                <form id="newProjectForm" class="space-y-4">
+                    <div class="form-control">
+                        <label class="label">
+                            <span class="label-text">Nome Progetto</span>
+                        </label>
+                        <input type="text" name="title" placeholder="Es: Todo App" class="input input-bordered" required />
+                    </div>
+                    <div class="form-control">
+                        <label class="label">
+                            <span class="label-text">Descrizione</span>
+                        </label>
+                        <textarea name="description" class="textarea textarea-bordered" placeholder="Descrivi il progetto..." required></textarea>
+                    </div>
+                    <div class="form-control">
+                        <label class="label">
+                            <span class="label-text">Tecnologie (separate da virgola)</span>
+                        </label>
+                        <input type="text" name="tech" placeholder="React, Node.js, MongoDB" class="input input-bordered" required />
+                    </div>
+                    <div class="form-control">
+                        <label class="label">
+                            <span class="label-text">Link (opzionale)</span>
+                        </label>
+                        <input type="url" name="link" placeholder="https://..." class="input input-bordered" />
+                    </div>
+                    <div class="modal-action">
+                        <button type="button" class="btn" onclick="document.getElementById('addProjectModal').close()">Annulla</button>
+                        <button type="submit" class="btn btn-primary">Aggiungi</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+        <form method="dialog" class="modal-backdrop">
+            <button>close</button>
+        </form>
+    </dialog>
+
+    <!-- Hidden audio for easter eggs -->
+    <audio id="easterEggSound" preload="auto">
+        <source src="data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAACBhYqFbF1fdJivrJBhNjVgodDbq2EcBj+a2/LDciUFLIHO8tiJNwgZaLvt559NEAxQp+PwtmMcBjiR1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmwhBTGH0fPTgjMGHm7A7+OZUQ4MW6vn7qxfGgpJouHyvmohAzKF0PPWhzYGG2u+8OKRUA4MV6rh766qYBkIQJrZ8r1xJQUsgs/z2Ic2BxlqvPLjnFIOC1Wn4+6wah0JQ53a8r5yJAUug9D02Ik3BhlqvO/jm1IPDFSm4O+vax0JQpvZ8b1wJAYugc/z14k3BhpruvDjnVMOC1Om4O+uaRwJQpvY8r1vIwYug8/014o4Bxpquu/knVIOC1Om3++uaRwJQZrY8r1vIgYug8/z14k4Bxlpue/jnVIOC1Km3++uaRsJQZrY8r1wIwUug9D014k4BxlouO/jnVIPClWm3++uaRwIQZrY8b1wIwUvg9D014k3Bxlnt+/kn1UOClSl3u+vaRsIQJnX8bxwJAYug9Dz14o4BxlntO7jn1UOClOl3u+uahsIP5nX8LxwJQYvgs/z1oo5Bxhns+7doVYOCVKl3e+tahwIP5jW8LtxJQYwgs/y1Ys5BxhmvOzcoVcOCVGl3O+saRwIPpfV8LpxJgYxgc7y1Yw6BxhmvuzcoVgNCFCk2+6saRwIQZfV8Ll0JwYxgM3y1Yk6BxdmvurboVgNCFCj2u6saB0IQ5bU8Ll0KAYxf8zy1Ik6BxdlvOrbolvNCFCk2u6rax0IQ5bU77p1KAYyf8zy04o7CBdkuurbolvNCFGj2e6rax0IRJbU7bp2KQYzfsvx04o8CBZkuunaoVzOB1Gj2O6qax8IQ5XU7bl2Kgc0fsrx04s8CBZjuurZoF3OCFGK2O6pax8IQ5TT7bl2Kwc1fsrx0ow9CBVjuunZoF7OCFCJ2O6oayAIQ5TT7bl3Kwc2fcny0ow+BxVhu+nYn17OCFCK1+6oayEHRJPT7bp3Kwc3fcny0Yw+BxVpu+nYnl/OCFCK1+6na6IGQ5PT67p4Kwc4fMjxz409CBRhuebXnmDPB1CLz+unayEHQpLS67p4Kwc5fMjxz40+BxNfuerWnmDPB1CM0O2mayEHQpLS67p5LAc6e8fxzow/BxJeuerWnmHPB1CM0O2laiIIQ5Hy67t5LQc7e8bxzon/BhJdt+rUm2HQB1CM0O2kaiEIQo/S67t6LQc8e8bxyoo/BhFdt+rUm2HQB1CM0O2jahsHQo3S67t7Lgc9e8XxyIpABhBcturTmmHQB1CL0OyjahsHQYzR67t7Lgg+e8TxwokABhBbterTmmHQB1CL0OyjahsHQYzR67t7Lgg/e8PxwolBBhBaverSmWHQB0+J0O2iahwHQYvR67t8Lgg/e8PxwolBBg9Zt+rSmmLRB0+K0OyiahwHQYrR67t9Lgg/e8LxwYlCBg5Zt+rRmWLRB0+K0OyhaRwHQYnQ67t+Lwg+e8LxwYlCBg5ZterRmWLRB0+KzuyhaRwHQYnQ67t+Lgg+e8LxwYlCBg5ZderQmmLRB0+J0OyhaR0HQYnP67p+Lgg+e8LxwIlCBg5ZderQmWLRB0+Jz+yhaR0HQYnP67p/Lwg/e8LxwIlDBg5ZdOnQmWLRB0+Jz+yhaR0HQYjP67p/Lgg/e8LxwIhDBg5ZdOnQmWLRB0+Jz+yhaR0HQYjP67p/Lgg/e8LxwIhDBg5ZdOnQmWLRB0+Jz+yhaR0HQYjP67p/Lgg/e8LxwIhDBg5ZdOnQmWLRB0+Jz+yhaR0HQYjP67p/Lgg/e8LxwIhDBg5ZdOnQmWLRB0+Jz+yhaR0HQYjP67p/Lgg=" type="audio/wav">
+    </audio>
+
+    <script src="index.js"></script>
+</body>
+</html>
